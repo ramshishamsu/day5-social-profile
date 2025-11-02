@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Social Media Profile</title>
+  <style>
+    /* Simple single-file profile page (HTML + internal CSS) */
+    :root{
+      --bg:#f3f6fb; --card:#ffffff; --muted:#6b7280; --accent:#2563eb;
+      --radius:12px;
+      --maxw:980px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f172a;display:flex;justify-content:center;padding:28px}
+    .container{width:100%;max-width:var(--maxw)}
+
+    /* Header / cover */
+    .cover{background:linear-gradient(120deg,#60a5fa 0%, #7c3aed 100%);height:180px;border-radius:var(--radius);position:relative;overflow:hidden}
+    .profile-card{background:var(--card);border-radius:var(--radius);padding:18px;display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center;margin-top:-56px;box-shadow:0 10px 30px rgba(2,6,23,0.08)}
+    .avatar{width:110px;height:110px;border-radius:50%;border:6px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:40px;background:linear-gradient(135deg,#fff 0,#f8fafc 100%)}
+
+    .name h1{margin:0;font-size:20px}
+    .name p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+    .actions{display:flex;gap:10px;align-items:center}
+    .btn{background:var(--accent);color:#fff;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:13px}
+    .btn.secondary{background:transparent;color:var(--accent);border:1px solid rgba(37,99,235,0.12)}
+
+    /* layout */
+    .layout{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:18px}
+    .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.04)}
+
+    /* about */
+    .about p{color:var(--muted);margin:8px 0 0;line-height:1.5}
+    .meta{display:flex;gap:16px;margin-top:12px;color:var(--muted);font-size:14px}
+
+    /* posts */
+    .post{border-radius:10px;padding:12px;margin-bottom:12px;border:1px solid #eef2ff}
+    .post .post-header{display:flex;gap:10px;align-items:center}
+    .post .post-header .mini{width:36px;height:36px;border-radius:50%;background:#eef2ff;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .post .post-body{margin-top:10px;color:#111827}
+    .post .post-footer{margin-top:12px;color:var(--muted);font-size:13px}
+
+    /* right column */
+    .friends-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .friend{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px}
+    .friend .fimg{width:64px;height:64px;border-radius:12px;background:#e6eefc;display:flex;align-items:center;justify-content:center;font-weight:700}
+    .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+    .photos>div{height:64px;border-radius:8px;background:#f1f5f9}
+
+    /* responsive */
+    @media (max-width:900px){.layout{grid-template-columns:1fr}.profile-card{grid-template-columns:92px 1fr}.cover{height:140px}.avatar{width:92px;height:92px}}
+    @media (max-width:420px){body{padding:12px}.profile-card{margin-top:-46px;padding:12px}.name h1{font-size:18px}}
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <div class="cover" aria-hidden="true"></div>
+
+    <section class="profile-card" aria-label="Profile card">
+      <div class="avatar" aria-hidden="true">RS</div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+          <div class="name">
+            <h1>Ramsheeda RV</h1>
+            <p>@ramshishamsu · Web Developer</p>
+            <div class="meta" aria-hidden="false">
+              <span>📍 Shoranur</span>
+              <span>💼 BSc Computer Science</span>
+              <span>🔗 512 followers</span>
+            </div>
+          </div>
+
+          <div class="actions" role="toolbar" aria-label="Profile actions">
+            <a class="btn" href="#">Follow</a>
+            <a class="btn secondary" href="#">Message</a>
+          </div>
+        </div>
+
+        <div class="about" style="margin-top:10px">
+          <p>
+            Frontend-focused developer building accessible, responsive web experiences. Currently working on personal projects and learning new tools every day — Day 5/100 of my coding challenge!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- left: posts -->
+      <div>
+        <section class="card" aria-labelledby="posts-title">
+          <h2 id="posts-title">Posts</h2>
+
+          <article class="post" aria-label="Post 1">
+            <div class="post-header">
+              <div class="mini">RS</div>
+              <div>
+                <strong>Ramshi Shams</strong>
+                <div style="color:var(--muted);font-size:13px">Oct 28, 2025 · Public</div>
+              </div>
+            </div>
+            <div class="post-body">
+              <p>Day 5/100: Built this profile page using only a single HTML file. Practicing semantic markup and layout. 🚀</p>
+            </div>
+            <div class="post-footer">❤️ 24 &nbsp; · &nbsp; 💬 6</div>
+          </article>
+
+          <article class="post" aria-label="Post 2">
+            <div class="post-header">
+              <div class="mini">RS</div>
+              <div>
+                <strong>Ramshi Shams</strong>
+                <div style="color:var(--muted);font-size:13px">Oct 22, 2025 · Public</div>
+              </div>
+            </div>
+            <div class="post-body">
+              <p>Sharing a small tip: keep your HTML semantic — it helps accessibility and SEO later on.</p>
+            </div>
+            <div class="post-footer">❤️ 41 &nbsp; · &nbsp; 💬 9</div>
+          </article>
+
+        </section>
+
+        <section class="card" style="margin-top:12px" aria-labelledby="about-title">
+          <h2 id="about-title">About</h2>
+          <p style="color:var(--muted);margin:8px 0">I enjoy building user interfaces, solving layout problems, and learning new tools. Open to collaborations and small projects.</p>
+
+          <dl style="margin-top:10px;color:var(--muted);font-size:14px">
+            <div style="display:flex;gap:12px;margin-bottom:8px"><dt style="font-weight:700">Location:</dt><dd>Shoranur, India</dd></div>
+            <div style="display:flex;gap:12px;margin-bottom:8px"><dt style="font-weight:700">Education:</dt><dd>BSc Computer Science - Calicut University</dd></div>
+            <div style="display:flex;gap:12px;margin-bottom:8px"><dt style="font-weight:700">Skills:</dt><dd>HTML · CSS · JavaScript · React</dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <!-- right: sidebar -->
+      <aside>
+        <section class="card" aria-labelledby="friends-title">
+          <h3 id="friends-title">Friends</h3>
+          <div class="friends-grid" aria-hidden="false">
+            <div class="friend"><div class="fimg">AM</div><div style="font-size:13px;margin-top:6px">Amina</div></div>
+            <div class="friend"><div class="fimg">JP</div><div style="font-size:13px;margin-top:6px">Jith</div></div>
+            <div class="friend"><div class="fimg">SK</div><div style="font-size:13px;margin-top:6px">Sana</div></div>
+            <div class="friend"><div class="fimg">VR</div><div style="font-size:13px;margin-top:6px">Vikram</div></div>
+            <div class="friend"><div class="fimg">NB</div><div style="font-size:13px;margin-top:6px">Nabeel</div></div>
+            <div class="friend"><div class="fimg">LD</div><div style="font-size:13px;margin-top:6px">Lina</div></div>
+          </div>
+        </section>
+
+        <section class="card" style="margin-top:12px" aria-labelledby="photos-title">
+          <h3 id="photos-title">Photos</h3>
+          <div class="photos">
+            <div aria-hidden="true"></div>
+            <div aria-hidden="true"></div>
+            <div aria-hidden="true"></div>
+            <div aria-hidden="true"></div>
+            <div aria-hidden="true"></div>
+            <div aria-hidden="true"></div>
+          </div>
+          <a href="#" class="btn" style="display:inline-block;margin-top:10px">View all</a>
+        </section>
+
+        <section class="card" style="margin-top:12px" aria-labelledby="skills-title">
+          <h3 id="skills-title">Top Skills</h3>
+          <ul style="list-style:none;padding:0;margin:8px 0 0;color:var(--muted)">
+            <li>• HTML & Semantic Markup</li>
+            <li>• Responsive Layouts</li>
+            <li>• Accessibility basics (a11y)</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+  </div>
+</body>
+</html>
